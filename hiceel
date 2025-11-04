@@ -1,0 +1,184 @@
+#include <stdio.h>
+
+// Global variables
+int A_global[100];
+int t = 1;
+
+// 1. Tegg sondgoi shalgah function
+int is_even(int n) {
+    if (n % 2 == 0)
+        return 1;
+    else
+        return 0;
+}
+
+// 2. 3 tooni hamgiin baga too
+int min5(int a, int b, int c) {
+    if (a <= b && a <= c) return a;
+    if (b <= a && b <= c) return b;
+    return c;
+}
+
+// 3. Husnegtiin functionuud
+void read(int a[], int n) {
+    int i;
+    for (i = 0; i < n; i++)
+        scanf("%d", &a[i]);
+}
+
+void print(int a[], int n) {
+    int i;
+    for (i = 0; i < n; i++)
+        printf("%d ", a[i]);
+    printf("\n");
+}
+
+// 4. Hamgiin ih element oloh
+int max(int a[], int n) {
+    int max_val = a[0];
+    for (int i = 1; i < n; i++) {
+        if (a[i] > max_val) {
+            max_val = a[i];
+        }
+    }
+    return max_val;
+}
+
+// 5. Zereg devshuluuleh function
+int power(int a, int b) {  
+    int i;
+    for (i = 1; i <= b; i++)
+        t *= a;
+    return t;
+}
+
+// 6. Anhnii too shalgah functionuud
+int prime(int n) {
+    if (n < 2) return 0;
+    if (n == 2) return 1;
+    if (n % 2 == 0) return 0;
+
+    for (int i = 3; i * i <= n; i += 2) {
+        if (n % i == 0) return 0;
+    }
+    return 1;
+}
+
+int prime_range(int a, int b) {
+    int count = 0;
+    for (int i = a; i <= b; i++) {
+        if (prime(i)) {
+            A_global[count] = i;
+            count++;
+        }
+    }
+    return count;
+}
+
+int main() {
+    int choice;
+    
+    printf("1. Tegg sondgoi shalgah\n");
+    printf("2. 3 tooni hamgiin baga\n");
+    printf("3. Husnegtiin uildel\n");
+    printf("4. Hamgiin ih element\n");
+    printf("5. Zereg devshuluuleh\n");
+    printf("6. Anhnii too oloh\n");
+    printf("Songoltoo oruul (1-6): ");
+    scanf("%d", &choice);
+    
+    switch(choice) {
+        case 1: {
+            // 1. Tegg sondgoi shalgah
+            int n, i;
+            printf("n too oruul: ");
+            scanf("%d", &n);
+            printf("Sondgoi toonuud: ");
+            for (i = 1; i <= n; i++) {
+                if (is_even(i) == 0) {
+                    printf("%d ", i);
+                }
+            }
+            printf("\n");
+            break;
+        }
+        
+        case 2: {
+            // 2. 3 tooni hamgiin baga
+            int x, y, z;
+            printf("3 too oruul: ");
+            scanf("%d %d %d", &x, &y, &z);
+            int minimum = min5(x, y, z);
+            printf("Hamgiin baga too: %d\n", minimum);
+            break;
+        }
+        
+        case 3: {
+            // 3. Husnegtiin uildel
+            int A[5], B[3];
+            printf("A husnegtiin 5 too oruul:\n");
+            read(A, 5);
+            printf("B husnegtiin 3 too oruul:\n");
+            read(B, 3);
+            printf("A husnegt: ");
+            print(A, 5);
+            printf("B husnegt: ");
+            print(B, 3);
+            break;
+        }
+        
+        case 4: {
+            // 4. Hamgiin ih element
+            int A[5], B[3];
+            printf("A husnegtiin 5 too oruul:\n");
+            for (int i = 0; i < 5; i++) {
+                scanf("%d", &A[i]);
+            }
+            printf("B husnegtiin 3 too oruul:\n");
+            for (int i = 0; i < 3; i++) {
+                scanf("%d", &B[i]);
+            }
+            int max_A = max(A, 5);
+            int max_B = max(B, 3);
+            printf("A husnegtiin hamgiin ih too: %d\n", max_A);
+            printf("B husnegtiin hamgiin ih too: %d\n", max_B);
+            if (max_A > max_B) {
+                printf("A husnegt tom too aguulna\n");
+            } else if (max_B > max_A) {
+                printf("B husnegt tom too aguulna\n");
+            } else {
+                printf("Hoyor husnegtiin max tentsuu\n");
+            }
+            break;
+        }
+        
+        case 5: {
+            // 5. Zereg devshuluuleh
+            int n, a;
+            scanf("%d%d", &a, &n);
+            printf("%d\n", power(a, n));
+            scanf("%d%d", &a, &n);
+            printf("%d\n", power(a, n));
+            break;
+        }
+        
+        case 6: {
+            // 6. Anhnii too oloh
+            int a, b;
+            printf("[a, b] oruul: ");
+            scanf("%d %d", &a, &b);
+            int count = prime_range(a, b);
+            printf("[%d, %d] hoorondoh anhnii toonuud:\n", a, b);
+            for (int i = 0; i < count; i++) {
+                printf("%d ", A_global[i]);
+            }
+            printf("\nNiit: %d shirheg\n", count);
+            break;
+        }
+        
+        default:
+            printf("Buruu songoltoo!\n");
+    }
+    
+    return 0;
+}
